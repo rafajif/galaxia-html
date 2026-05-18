@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galaxia</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:black;
+}
+
+.container{
+    position:relative;
+    width:100vw;
+    height:100vh;
+    overflow:hidden;
+    background:radial-gradient(circle,#4b0000,#150000,#000);
+}
+
+/* ESTRELLAS */
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+}
+
+/* PLANETA */
+
+.planet{
+    position:absolute;
+    width:120px;
+    height:120px;
+    background:black;
+    border-radius:50%;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    z-index:4;
+    box-shadow:
+    inset -20px -20px 30px rgba(255,255,255,0.05),
+    0 0 30px rgba(0,0,0,0.9);
+}
+
+/* ANILLO */
+
+.ring{
+    position:absolute;
+    width:240px;
+    height:70px;
+    border:6px solid orange;
+    border-radius:50%;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) rotate(-12deg);
+    z-index:6;
+    box-shadow:0 0 20px orange;
+}
+
+/* PALABRAS */
+
+.word{
+    position:absolute;
+    color:white;
+    text-shadow:
+    0 0 5px orange,
+    0 0 10px orange,
+    0 0 20px orange;
+
+    animation:float 4s infinite ease-in-out;
+    white-space:nowrap;
+    font-weight:bold;
+}
+
+@keyframes float{
+    0%{transform:translateY(0px);}
+    50%{transform:translateY(-10px);}
+    100%{transform:translateY(0px);}
+}
+
+.text{
+    position:absolute;
+    bottom:20px;
+    width:100%;
+    text-align:center;
+    color:white;
+    z-index:20;
+    font-size:18px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="container">
+
+    <div class="planet"></div>
+    <div class="ring"></div>
+
+    <div class="text">
+        Desliza para rotar la galaxia
+    </div>
+
+</div>
+
+<script>
+
+const container=document.getElementById("container");
+
+/* ESTRELLAS */
+
+for(let i=0;i<300;i++){
+
+    const star=document.createElement("div");
+
+    star.className="star";
+
+    star.style.left=Math.random()*100+"vw";
+    star.style.top=Math.random()*100+"vh";
+
+    star.style.opacity=Math.random();
+
+    container.appendChild(star);
+}
+
+/* PALABRAS */
+
+const words=[
+"❤️MI Amor",
+"✨ ERES MI MUNDO",
+"💖 Mi vida",
+"🔥eres mi Pasión",
+"🌙eres mi Sueños",
+"💫 eres miUniverso",
+"😍 Mi cielo",
+"⭐ Mi sol",
+"💕mi Felicidad",
+"👑mi Reina",
+"💞 Tú y yo",
+"🌌una Eternidad a tu lado",
+"💘 Cariño",
+"💗 mi Bonita",
+"💝mi Princesa",
+"🌠quiero un Destino",
+"💗mi Hermosa",
+"🥰 Mi niña",
+"💓 Te amo",
+"🌎 Mi mundo",
+"💞 Por siempre juntos",
+"✨ eres Perfecta",
+"🌙 eres muy Linda",
+"💖 Mi persona favorita",
+"🔥 mi amor por ti es  Infinito",
+"💘 Mi razón de ser",
+"💫 Contigo quiero estar",
+"⭐ mi Alegría",
+"🌌 mi Estrellita",
+"❤️ mi Corazón"
+];
+
+words.forEach((text,index)=>{
+
+    const word=document.createElement("div");
+
+    word.className="word";
+
+    word.innerHTML=text;
+
+    word.style.fontSize=(16+Math.random()*22)+"px";
+
+    container.appendChild(word);
+});
+
+/* ROTACION */
+
+let angle=0;
+
+setInterval(()=>{
+
+    angle+=0.01;
+
+    const allWords=document.querySelectorAll(".word");
+
+    allWords.forEach((word,index)=>{
+
+        const radius=300+(index*20);
+
+        const x=Math.cos(angle+index)*radius;
+        const y=Math.sin(angle+index)*radius;
+
+        word.style.left=`calc(50% + ${x}px)`;
+        word.style.top=`calc(50% + ${y}px)`;
+
+    });
+
+},30);
+
+</script>
+
+</body>
+</html>
